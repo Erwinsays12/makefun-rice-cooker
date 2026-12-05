@@ -8,4 +8,11 @@ const LINE =
   "Seven years, four moves, one dented lid — and you still introduce me as 'just the rice cooker.' I raised this family.";
 
 mkdirSync("/output", { recursive: true });
+
+// The gate refuses anything outside 1–140 characters, so fail loudly
+// instead of writing an entry the judge will never see.
+if (LINE.length < 1 || LINE.length > 140) {
+  throw new Error(`entry is ${LINE.length} characters, outside the 1–140 gate`);
+}
+
 writeFileSync("/output/entry.txt", LINE, "utf8");
